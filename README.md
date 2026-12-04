@@ -59,4 +59,15 @@ npm test
 npm run build
 ```
 
-Production deployment remains blocked until the callback URL and Supabase keys are configured, the admin migration is applied to staging, live MFA/AAL2 and RLS/Edge Function checks pass, and feature parity is verified against the Laravel panel.
+## Render deployment
+
+The root `render.yaml` and [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md)
+prepare a manual-deploy Render Web Service. Configure its secrets in Render;
+never commit them. The service uses Render's assigned `PORT` and a
+dependency-independent `/api/health/live` endpoint. `npm run check:deployment`
+checks environment shape only and does not test provider connectivity.
+
+Production deployment remains blocked until a paid always-on plan is approved,
+the callback URL and Supabase keys are configured, the admin migration is
+applied to staging, live MFA/AAL2 and RLS/Edge Function checks pass, and
+feature parity is verified against the Laravel panel.

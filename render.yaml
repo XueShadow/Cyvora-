@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cyvora-super-admin
+    runtime: node
+    repo: https://github.com/XueShadow/Cyvora-.git
+    branch: main
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci && npm run check:deployment && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        sync: false

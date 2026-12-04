@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3001",
     "build": "next build",
-    "start": "next start --hostname 0.0.0.0 --port 3001",
+    "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check:deployment": "node scripts/check-deployment.mjs",
     "provision-admin": "node scripts/provision-admin.mjs"
   },
   "dependencies": {
